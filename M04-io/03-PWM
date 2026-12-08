@@ -19,3 +19,5 @@ while True:
   print("Led aan 0%")
   pwm.duty_u16(0)      # 0%: uitgang laag
   time.sleep(3000)
+
+pwm.deinit()
