@@ -2,3 +2,4 @@ import machine
 
 led = machine.Pin("LED", machine.Pin.OUT)
 led.value(1)
+fdsfdsf
