@@ -1,0 +1,12 @@
+from machine import Pin, PWM
+
+pwm = PWM(Pin(15))
+pwm.freq(1000)  # Frequentie: 1000 Hz
+
+def set_percent(pwm, percent):
+    pwm.duty_u16(int(percent * 65535 / 100))
+
+while True:
+  input = int(input("Geef een percentage in tussen 0 en 100:")
+  set_percent(input)
+  time.sleep(5000)
