@@ -14,3 +14,5 @@ while True:
     for duty in range(65535, -1, -1024):
         led.duty_u16(duty)
         sleep(0.01)
+
+led.deinit()
