@@ -1,11 +1,16 @@
 from machine import I2C, Pin
 
-i2c = I2C(0, scl=Pin(9), sda=Pin(8), freq=100000)
-apparaten = i2c.scan()
+def scan_i2c():
+    i2c = I2C(0, scl=Pin(9), sda=Pin(8), freq=100000)
+    apparaten = i2c.scan()
 
-if apparaten:
-    print(f"Aantal gevonden adressen: {len(apparaten)}")
+    if not apparaten:
+        print("Geen apparaten gevonden")
+        return
+
+    print("Hexadecimaal | Decimaal | Binair")
+    print("-" * 34)
     for adres in apparaten:
-        print(f"Decimaal: {adres}, hexadecimaal: 0x{adres:02X}")
-else:
-    print("Geen I2C-apparaten gevonden")
+        print(f"0x{adres:02X}         | {adres:3d}      | {adres:08b}")
+
+scan_i2c()
